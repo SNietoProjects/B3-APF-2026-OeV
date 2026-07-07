@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Tema 3 Específico — Ley 4/2021, Función Pública Valenciana | Opositar en Valencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #d97706; --naranja-claro: #fef3c7; --naranja-borde: #f59e0b;
+    --azul-oscuro: #1e293b; --texto: #374151; --texto-suave: #6b7280;
+    --borde: #e5e7eb; --fondo: #fafaf9; --blanco: #ffffff;
+    --verde: #166534; --verde-bg: #f0fdf4; --verde-borde: #86efac;
+    --rojo: #991b1b; --rojo-bg: #fef2f2; --rojo-borde: #fca5a5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--fondo); color: var(--texto); min-height: 100vh; font-size: 16px; line-height: 1.6; }
+  header { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+  .header-top { max-width: 860px; margin: 0 auto; padding: 1.4rem 1.5rem 1rem; display: flex; align-items: flex-start; gap: 1.2rem; }
+  .header-logo { width: 48px; height: 48px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
+  .header-textos { flex: 1; }
+  .header-site { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--naranja); font-weight: 600; margin-bottom: 3px; }
+  .header-titulo { font-family: 'Lora', serif; font-size: clamp(1.2rem, 3.5vw, 1.7rem); font-weight: 700; color: var(--azul-oscuro); line-height: 1.2; }
+  .header-sub { font-size: 0.88rem; color: var(--texto-suave); margin-top: 4px; }
+  .header-meta { background: var(--naranja-claro); border-top: 1px solid #fde68a; padding: 0.55rem 1.5rem; }
+  .header-meta-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: #92400e; font-weight: 500; }
+  .barra-wrap { position: sticky; top: 0; z-index: 100; background: var(--blanco); border-bottom: 1px solid var(--borde); padding: 0.6rem 1.5rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .barra-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+  .barra-track { flex: 1; height: 6px; background: #f3f4f6; border-radius: 99px; overflow: hidden; }
+  .barra-fill { height: 100%; background: var(--naranja); border-radius: 99px; transition: width 0.35s ease; width: 0%; }
+  .barra-num { font-size: 13px; font-weight: 600; color: var(--azul-oscuro); white-space: nowrap; min-width: 52px; }
+  .barra-score { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+  .barra-score .ok { color: var(--verde); font-weight: 600; }
+  .barra-score .ko { color: var(--rojo); font-weight: 600; }
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; padding: 1.5rem 1.6rem; margin-bottom: 1.4rem; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.06); }
+  .card-num { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--naranja); margin-bottom: 0.5rem; }
+  .card-pregunta { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; line-height: 1.55; color: var(--azul-oscuro); margin-bottom: 1.1rem; }
+  .opciones { display: flex; flex-direction: column; gap: 0.45rem; }
+  .opcion { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.7rem 1rem; border: 1.5px solid var(--borde); border-radius: 7px; cursor: pointer; background: var(--blanco); text-align: left; font-family: 'Source Sans 3', sans-serif; font-size: 0.93rem; color: var(--texto); line-height: 1.5; transition: border-color 0.15s, background 0.15s; width: 100%; }
+  .opcion:hover:not(:disabled) { border-color: var(--naranja-borde); background: var(--naranja-claro); }
+  .opcion .letra { font-weight: 700; color: var(--naranja); min-width: 18px; font-size: 0.85rem; margin-top: 2px; flex-shrink: 0; }
+  .opcion.correcta { border-color: var(--verde-borde); background: var(--verde-bg); color: var(--verde); }
+  .opcion.correcta .letra { color: #15803d; }
+  .opcion.incorrecta { border-color: var(--rojo-borde); background: var(--rojo-bg); color: var(--rojo); }
+  .opcion.incorrecta .letra { color: var(--rojo); }
+  .opcion:disabled { cursor: default; }
+  .explicacion { display: none; margin-top: 1rem; padding: 0.9rem 1rem 0.9rem 1.1rem; background: #fffbeb; border-left: 3px solid var(--naranja); border-radius: 0 6px 6px 0; font-size: 0.875rem; line-height: 1.65; color: var(--texto); }
+  .explicacion.visible { display: block; animation: fadeIn 0.22s ease; }
+  .explicacion strong { color: var(--azul-oscuro); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .resultado { display: none; background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 2.5rem 2rem 2rem; margin: 1.5rem 0 2rem; text-align: center; }
+  .resultado.visible { display: block; animation: fadeIn 0.3s ease; }
+  .resultado-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--naranja); font-weight: 600; margin-bottom: 0.5rem; }
+  .resultado h2 { font-family: 'Lora', serif; font-size: 1.75rem; font-weight: 700; color: var(--azul-oscuro); margin-bottom: 0.3rem; }
+  .resultado-nota { font-size: 3.2rem; font-weight: 700; color: var(--azul-oscuro); line-height: 1; margin: 1rem 0 0.3rem; font-family: 'Lora', serif; }
+  .resultado-nota span { color: var(--naranja); }
+  .calif-badge { display: inline-block; padding: 5px 16px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; margin: 0.6rem 0 1.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.5rem; }
+  .stat { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 0.9rem 0.5rem; }
+  .stat-num { font-size: 1.9rem; font-weight: 700; font-family: 'Lora', serif; }
+  .stat-lab { font-size: 0.78rem; color: var(--texto-suave); margin-top: 2px; }
+  .resultado-hint { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 1.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.7rem 1.6rem; border-radius: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.18s; }
+  .btn-naranja { background: var(--naranja); color: white; }
+  .btn-naranja:hover { background: #b45309; transform: translateY(-1px); }
+  .divider { text-align: center; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); margin: 2rem 0 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--borde); }
+  @media (max-width: 580px) { main { padding: 1.2rem 1rem 4rem; } .card { padding: 1.1rem; } .stats { grid-template-columns: 1fr 1fr; } .header-top { padding: 1rem; gap: 0.8rem; } .header-meta { padding: 0.5rem 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <img class="header-logo"
+      src="https://opositorgva.wordpress.com/wp-content/uploads/2024/04/cropped-opositar-en-valencia-logo-sin-fondo.png"
+      alt="Opositar en Valencia" onerror="this.style.display='none'">
+    <div class="header-textos">
+      <div class="header-site">Opositar en Valencia · GVA · Parte Específica</div>
+      <div class="header-titulo">Tema 3 — Ley 4/2021, Función Pública Valenciana</div>
+      <div class="header-sub">Título I (objeto y principios) · Título VI (derechos, deberes, incompatibilidades) · Título X (régimen disciplinario) · Subalterno APT-APF</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-meta-inner">
+      <span>📋 50 preguntas</span>
+      <span>🎯 Nivel medio-alto</span>
+      <span>🔀 Orden aleatorio en cada intento</span>
+      <span>✅ Explicación en cada respuesta</span>
+    </div>
+  </div>
+</header>
+
+<div class="barra-wrap">
+  <div class="barra-inner">
+    <div class="barra-track"><div class="barra-fill" id="barraFill"></div></div>
+    <span class="barra-num" id="barraNum">0 / 50</span>
+    <span class="barra-score"><span class="ok" id="scoreOk">✓ 0</span> &nbsp;<span class="ko" id="scoreKo">✗ 0</span></span>
+  </div>
+</div>
+
+<main id="mainContent"></main>
+
+<script>
+const BANCO = [
+  {
+    p: "Según el artículo 1 de la Ley 4/2021, ¿cuál es el objeto de la ley?",
+    ops: ["Regular exclusivamente el acceso al empleo público de la Comunitat Valenciana", "La ordenación y regulación de la función pública valenciana, sus instrumentos de gestión y la determinación del régimen jurídico del personal incluido en su ámbito de aplicación, en el marco de la legislación básica estatal", "Establecer el catálogo de puestos de trabajo de la Administración de la Generalitat", "Regular únicamente el régimen retributivo y disciplinario del personal funcionario"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 1 de la Ley 4/2021 establece que su objeto es la ordenación y regulación de la función pública valenciana, así como de sus instrumentos de gestión y la determinación del régimen jurídico del personal incluido en su ámbito de aplicación, en ejercicio de las competencias de la CE y el Estatut, en el marco de la legislación básica estatal."
+  },
+  {
+    p: "¿Cuántos principios informadores enumera el artículo 2.1 de la Ley 4/2021?",
+    ops: ["Doce principios", "Diecisiete principios", "Veinte principios", "Veinticinco principios"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 2.1 de la Ley 4/2021 enumera diecisiete principios informadores de la función pública valenciana (letras a a q), que van desde el servicio a la ciudadanía y el sometimiento a la ley, hasta la promoción de la estabilidad en el empleo público, pasando por la igualdad de mujeres y hombres, la ética profesional y la cooperación interadministrativa."
+  },
+  {
+    p: "¿Cuál de los siguientes SÍ figura entre los principios informadores del artículo 2.1 de la Ley 4/2021?",
+    ops: ["La subsidiariedad de la Administración autonómica respecto a la estatal", "La jerarquía en la atribución, ordenación y desempeño de las funciones y tareas", "La descentralización territorial en la prestación de los servicios públicos", "La unidad de mercado en el ámbito de la Comunitat Valenciana"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 2.1.h) de la Ley 4/2021 incluye expresamente la jerarquía en la atribución, ordenación y desempeño de las funciones y tareas como uno de los principios informadores de la función pública valenciana. Las demás opciones no figuran en el listado del art. 2.1."
+  },
+  {
+    p: "Según el artículo 2.2 de la Ley 4/2021, ¿qué constituye la función pública valenciana?",
+    ops: ["Únicamente el personal funcionario de carrera que presta servicios en la Generalitat Valenciana", "El conjunto de personas que prestan servicios retribuidos en la misma mediante una relación regulada por la normativa administrativa o laboral", "El conjunto de órganos y unidades administrativas de la Generalitat, con independencia del personal que los integre", "Exclusivamente el personal que ha superado un proceso selectivo de acceso mediante oposición"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 2.2 de la Ley 4/2021 define la función pública valenciana como el conjunto de personas que prestan servicios retribuidos en la misma mediante una relación regulada por la normativa administrativa o laboral. Esta definición incluye tanto al personal funcionario como al personal laboral, unificados bajo el concepto de 'personal empleado público'."
+  },
+  {
+    p: "¿Con arreglo a qué principios debe actuar el personal empleado público en el desarrollo de sus funciones, según el artículo 2.3 de la Ley 4/2021?",
+    ops: ["Eficacia, jerarquía, descentralización y coordinación", "Imparcialidad, profesionalidad, diligencia, buena fe, confidencialidad, responsabilidad, ejemplaridad y honradez", "Legalidad, publicidad, transparencia y sometimiento a la Constitución", "Mérito, capacidad, igualdad y publicidad"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 2.3 de la Ley 4/2021 establece que el personal empleado público, para cumplir los objetivos asignados, actuará de acuerdo con los principios de imparcialidad, profesionalidad, diligencia, buena fe, confidencialidad, responsabilidad, ejemplaridad y honradez. Estos ocho principios operativos complementan a los principios informadores generales del art. 2.1."
+  },
+  {
+    p: "¿Qué potestad tiene atribuida la Generalitat para satisfacer los intereses generales, según el artículo 2.4 de la Ley 4/2021?",
+    ops: ["La potestad sancionadora exclusiva sobre su personal empleado público", "La potestad de autoorganización que la faculta para estructurar, establecer el régimen jurídico y dirigir y fijar los objetivos de la función pública valenciana", "La potestad reglamentaria exclusiva sobre las condiciones de trabajo del personal laboral", "La potestad tributaria en materia de cotizaciones sociales del personal empleado público"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 2.4 de la Ley 4/2021 establece que, con la finalidad de satisfacer los intereses generales, la Generalitat tiene atribuida la potestad de autoorganización que la faculta, de acuerdo con el ordenamiento jurídico, para estructurar, establecer el régimen jurídico y dirigir y fijar los objetivos de la función pública valenciana."
+  },
+  {
+    p: "Según el artículo 3.1 de la Ley 4/2021, ¿a qué tipo de personal se aplica la ley?",
+    ops: ["Únicamente al personal funcionario de carrera, con exclusión del personal laboral e interino", "Al personal funcionario, al personal laboral empleado público cuando así lo disponga expresamente, y al personal eventual en los términos del artículo 20", "Solo al personal que preste servicios en la Administración de la Generalitat, con exclusión de las entidades locales", "Exclusivamente al personal de nuevo ingreso posterior a la entrada en vigor de la ley"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 3.1 de la Ley 4/2021 establece que la ley se aplica al personal funcionario, al personal laboral empleado público cuando así lo disponga expresamente, y al personal eventual en los términos y con las limitaciones del art. 20, en lo que sea compatible con la naturaleza de su relación jurídica."
+  },
+  {
+    p: "¿Cuál de las siguientes entidades NO está incluida en el ámbito subjetivo de aplicación del artículo 3.1 de la Ley 4/2021?",
+    ops: ["La Administración de la Generalitat, incluyendo servicios centrales y periféricos", "Los consorcios adscritos a la Generalitat", "Las universidades públicas de la Comunitat Valenciana, respecto de su personal docente e investigador", "Las administraciones de las entidades locales de la Comunitat Valenciana"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 3.1.e) de la Ley 4/2021 incluye a las universidades públicas de la Comunitat Valenciana solo en relación con su personal de administración y servicios (PAS), no con su personal docente e investigador, que se rige por la legislación orgánica de universidades. Las demás opciones sí están expresamente incluidas en el art. 3.1."
+  },
+  {
+    p: "¿Cómo se rige el personal docente no universitario y el personal estatutario sanitario, según el artículo 3.2 de la Ley 4/2021?",
+    ops: ["Exclusivamente por la Ley 4/2021, sin remisión a normativa específica alguna", "Por su normativa específica y, subsidiariamente en lo no regulado, por la Ley 4/2021, con excepción de los artículos sobre retribuciones complementarias, movilidad interadministrativa y promoción profesional", "Por convenio colectivo específico negociado con las organizaciones sindicales del sector", "Por la normativa básica estatal exclusivamente, sin aplicación de normativa autonómica alguna"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 3.2 de la Ley 4/2021 establece que el personal docente no universitario y el personal estatutario sanitario se rigen por su normativa específica y, subsidiariamente en lo no regulado en ella, por la Ley 4/2021, a excepción de los artículos relativos a retribuciones complementarias, movilidad interadministrativa y promoción profesional. No obstante, sí les es aplicable la evaluación del desempeño del art. 137."
+  },
+  {
+    p: "Según el artículo 4 de la Ley 4/2021, ¿a qué colectivos se aplica la ley solo cuando así lo disponga su legislación específica?",
+    ops: ["Al personal de la Administración local y al personal de los organismos autónomos de la Generalitat", "Al personal al servicio de Les Corts Valencianes, al personal de las Instituciones del capítulo VI del título III del Estatut, al personal al servicio de la Administración de Justicia dependiente de la Generalitat, y al personal docente e investigador universitario", "Al personal directivo profesional y al personal eventual de la Generalitat", "Al personal funcionario interino y al personal laboral temporal de la Administración autonómica"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 4 de la Ley 4/2021 enumera cuatro colectivos con legislación específica propia, a los que la ley solo se aplica directamente cuando así lo disponga dicha normativa: personal de Les Corts (con carácter supletorio de la Ley 4/2021), personal de las Instituciones del Estatut (también supletoria), personal de Justicia dependiente de la Generalitat, y personal docente e investigador universitario."
+  },
+  // ── TÍTULO VI — DERECHOS ──
+  {
+    p: "Según el artículo 76.1.a) de la Ley 4/2021, ¿a qué derecho individual tiene el personal funcionario de carrera en relación con su condición?",
+    ops: ["Al derecho de movilidad geográfica preferente sobre el resto del personal", "A la inamovilidad en su condición de personal funcionario de carrera", "Al derecho de reserva de plaza en caso de excedencia voluntaria por interés particular", "Al derecho de antigüedad preferente en los concursos de provisión de puestos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 76.1.a) de la Ley 4/2021 reconoce al personal funcionario de carrera el derecho a la inamovilidad en su condición. Este derecho, característico del funcionario de carrera frente a otras modalidades de personal, protege frente a la pérdida arbitraria de la condición funcionarial, salvo en los supuestos tasados legalmente."
+  },
+  {
+    p: "¿Qué derecho reconoce el artículo 76.1.g) de la Ley 4/2021 en relación con los procedimientos judiciales derivados del ejercicio de funciones públicas?",
+    ops: ["El derecho a una indemnización económica automática en caso de ser demandado por su actuación profesional", "El derecho a la asistencia, defensa jurídica y protección por parte de la administración en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones", "El derecho a designar libremente al letrado de su elección con cargo a fondos públicos en cualquier procedimiento", "El derecho a la suspensión automática del procedimiento judicial hasta que se resuelva el expediente disciplinario paralelo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 76.1.g) de la Ley 4/2021 reconoce al personal empleado público el derecho a la asistencia, defensa jurídica y protección por parte de la administración en la que preste servicios en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos."
+  },
+  {
+    p: "Según el artículo 76.1.i) de la Ley 4/2021, ¿qué derechos digitales se reconocen expresamente al personal empleado público?",
+    ops: ["Solo el derecho al uso privado de dispositivos electrónicos de la Administración durante la jornada laboral", "El derecho a la intimidad en el uso de dispositivos digitales, frente al uso de dispositivos de videovigilancia y geolocalización, y a la desconexión digital", "El derecho a la formación gratuita en competencias digitales avanzadas fuera del horario laboral", "El derecho a rechazar el uso de cualquier dispositivo electrónico puesto a su disposición por la Administración"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 76.1.i) de la Ley 4/2021 reconoce el derecho al respeto de la intimidad, orientación sexual, propia imagen y dignidad en el trabajo, incluyendo el derecho a la intimidad en el uso de dispositivos digitales, frente al uso de dispositivos de videovigilancia y geolocalización, así como el derecho a la desconexión digital, conforme a la legislación de protección de datos y garantía de derechos digitales."
+  },
+  {
+    p: "¿Qué carácter tiene el teletrabajo según el artículo 76.2 de la Ley 4/2021?",
+    ops: ["Obligatorio para determinados colectivos designados por el órgano competente en función pública", "Voluntario y reversible, excepto en supuestos excepcionales debidamente justificados", "Permanente e irreversible una vez concedido, salvo renuncia expresa del interesado", "Sujeto a autorización anual renovable, con posibilidad de denegación discrecional sin motivación"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 76.2 de la Ley 4/2021 establece que el teletrabajo tendrá carácter voluntario y reversible, excepto en supuestos excepcionales debidamente justificados. La Administración debe proporcionar y mantener los medios tecnológicos necesarios, y el personal en teletrabajo tiene derecho a la desconexión digital y al respeto de su tiempo de descanso e intimidad."
+  },
+  {
+    p: "¿Cuáles son los derechos individuales ejercidos colectivamente que reconoce el artículo 77 de la Ley 4/2021?",
+    ops: ["Solo la libertad sindical y el derecho de huelga, con exclusión de otros derechos colectivos", "La libertad sindical, la participación y negociación colectiva, el ejercicio del derecho de huelga garantizando servicios esenciales, el planteamiento de conflictos colectivos y el derecho de reunión", "Únicamente el derecho a la negociación colectiva de las condiciones de trabajo", "El derecho de huelga y el derecho a la formación sindical retribuida"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 77 de la Ley 4/2021 enumera cinco derechos individuales de ejercicio colectivo: a) libertad sindical; b) participación y negociación colectiva; c) derecho de huelga, garantizando el mantenimiento de los servicios esenciales de la comunidad; d) planteamiento de conflictos colectivos de trabajo; e) derecho de reunión, conforme al art. 46 del TREBEP."
+  },
+  {
+    p: "Según el artículo 78.2 de la Ley 4/2021, ¿qué ocurre con las denuncias de carácter anónimo sobre irregularidades?",
+    ops: ["Se tramitan con prioridad frente a las denuncias identificadas, para proteger al denunciante", "Serán archivadas sin ulteriores trámites, sin perjuicio de que si los hechos suponen riesgo grave para el interés general los órganos competentes puedan comprobarlos", "Se investigan igual que las identificadas, pero sin comunicar el resultado a ningún interesado", "Se remiten automáticamente al Ministerio Fiscal para su valoración, sin intervención del órgano administrativo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 78.2 de la Ley 4/2021 establece que las denuncias de carácter anónimo serán archivadas sin que deban efectuarse ulteriores trámites, sin perjuicio de que, si los hechos denunciados pueden suponer un riesgo grave para el interés general, los órganos competentes puedan comprobarlos. Además, toda denuncia debe presentar signos de veracidad y credibilidad y estar suficientemente fundada."
+  },
+  {
+    p: "¿Qué presunción establece el artículo 78.6 de la Ley 4/2021 respecto de las medidas desfavorables adoptadas contra quien formula una alerta o denuncia?",
+    ops: ["Se presume, salvo prueba en contrario, que dichas medidas son de carácter represivo, correspondiendo a la Administración probar que no están vinculadas causalmente a la denuncia", "Se presume que dichas medidas son legítimas y ajustadas a derecho, correspondiendo al denunciante probar el carácter represivo", "No existe presunción alguna; corresponde a cada parte probar sus propias alegaciones conforme a las reglas generales", "Se presume la buena fe de la Administración en todo caso, salvo sentencia judicial firme en sentido contrario"],
+    c: 0,
+    exp: "<strong>Respuesta correcta: A.</strong> El art. 78.6 de la Ley 4/2021 establece que se presumirá, en el ámbito administrativo, salvo prueba en contrario, que las medidas desfavorables adoptadas contra quien haya formulado la alerta o denuncia son de carácter represivo. Debe ser la Administración quien aporte los indicios y argumentos que permitan concluir que la medida no está causalmente vinculada con la denuncia."
+  },
+  {
+    p: "Según el artículo 78.7 de la Ley 4/2021, ¿en qué condiciones debe eximirse de sanción al personal denunciante que participó en los hechos denunciados?",
+    ops: ["Basta con que la denuncia sea la primera en presentarse, sin exigirse ningún otro requisito adicional", "Cuando concurran seis requisitos acumulativos: ser el primero en denunciar y aportar prueba, no disponerse aún de elementos suficientes, no haber destruido pruebas ni cometido otras infracciones, haber puesto fin a su participación, no haber obligado a otros a participar, y colaborar plenamente con la Administración", "Solo si el denunciante no ha tenido ninguna participación, ni siquiera mínima, en los hechos denunciados", "Cuando lo decida discrecionalmente el órgano competente para resolver, sin necesidad de que concurran requisitos tasados"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 78.7 de la Ley 4/2021 establece seis requisitos acumulativos para la exención de sanción del denunciante participante: a) ser el primero en denunciar y aportar prueba; b) que en ese momento no se disponga de elementos suficientes para continuar; c) no haber destruido pruebas ni cometido otra infracción para obtenerlas; d) haber cesado su participación al denunciar; e) no haber obligado a otros a participar; f) colaborar plena y diligentemente con la Administración."
+  },
+  {
+    p: "¿Cuántas horas mínimas deben mediar entre el final de una jornada de trabajo y el comienzo de la siguiente, según el artículo 79.2 de la Ley 4/2021?",
+    ops: ["Ocho horas como mínimo", "Diez horas como mínimo", "Doce horas como mínimo", "Catorce horas como mínimo"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 79.2 de la Ley 4/2021 establece que entre el final de una jornada y el comienzo de la siguiente mediarán, como mínimo, doce horas. Esta previsión garantiza un descanso mínimo diario adecuado para el personal empleado público, coherente con las directivas europeas en materia de tiempo de trabajo."
+  },
+  {
+    p: "Según el artículo 79.4 de la Ley 4/2021, ¿qué ocurre con las retribuciones de una funcionaria víctima de violencia de género cuando reduce su jornada un treinta por ciento o menos?",
+    ops: ["Se reducen proporcionalmente al porcentaje de reducción de jornada solicitado", "Sus retribuciones se mantienen íntegras", "Se reducen en un diez por ciento con independencia del porcentaje de reducción de jornada", "Se suspenden temporalmente hasta la resolución del procedimiento judicial correspondiente"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 79.4 de la Ley 4/2021 establece que, en la Administración de la Generalitat, cuando la funcionaria víctima de violencia de género reduzca su jornada un treinta por ciento o menos, sus retribuciones se mantendrán íntegras. Cuando la jornada se reduzca hasta la mitad, las retribuciones se reducirán en la cuantía resultante de la diferencia entre el tercio y la mitad de esta."
+  },
+  {
+    p: "¿Cuántos días adicionales de permiso por asuntos particulares tiene derecho a disfrutar el personal funcionario al cumplir el sexto trienio, según el artículo 80.2 de la Ley 4/2021?",
+    ops: ["Un día adicional, incrementándose en un día por cada trienio a partir del noveno", "Dos días adicionales, incrementándose en un día adicional por cada trienio cumplido a partir del octavo", "Tres días adicionales de forma fija, sin incrementos posteriores", "Un día por cada cinco años de servicio efectivo, sin relación con el sistema de trienios"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 80.2 de la Ley 4/2021 establece que, además de los días por asuntos particulares generales, el personal funcionario tendrá derecho a dos días adicionales al cumplir el sexto trienio, incrementándose en un día adicional por cada trienio cumplido a partir del octavo."
+  },
+  {
+    p: "¿Desde qué momento del embarazo disfrutan las funcionarias en estado de gestación del permiso retribuido previsto en el artículo 80.3 de la Ley 4/2021?",
+    ops: ["Desde el primer día de la semana 34 de embarazo hasta la fecha del parto, en todos los casos", "Desde el primer día de la semana 37 de embarazo hasta la fecha del parto, o desde la semana 35 en caso de gestación múltiple", "Desde el primer día de la semana 39 de embarazo hasta la fecha del parto, sin excepción para gestación múltiple", "Desde el diagnóstico médico del embarazo hasta la fecha del parto, sin límite mínimo de semanas"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 80.3 de la Ley 4/2021 establece que las funcionarias en estado de gestación disfrutarán de un permiso retribuido a partir del primer día de la semana 37 de embarazo hasta la fecha del parto. En el supuesto de gestación múltiple, este permiso podrá iniciarse el primer día de la semana 35 de embarazo hasta la fecha de parto."
+  },
+  {
+    p: "Según el artículo 80.5 de la Ley 4/2021, ¿requieren autorización previa los días por asuntos particulares?",
+    ops: ["No, ninguno de los permisos regulados en el artículo 80 requiere autorización previa", "Sí, a diferencia de los demás permisos que solo requieren comunicación; su denegación debe ser motivada acreditando el perjuicio a la organización", "Sí, pero la Administración puede denegarlos discrecionalmente sin necesidad de motivación", "No, los días por asuntos particulares se disfrutan automáticamente sin ningún trámite previo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 80.5 de la Ley 4/2021 establece que los permisos se disfrutarán previa comunicación, salvo los días por asuntos particulares, que requieren autorización previa. Su denegación debe ser motivada, acreditando el posible perjuicio a la organización. No obstante, el personal tiene derecho a disfrutarlos dentro del año natural, sin que ese derecho pueda quedar condicionado por la necesidad de autorización."
+  },
+  {
+    p: "¿Cuántos días hábiles de vacaciones retribuidas tiene derecho a disfrutar el personal funcionario durante cada año natural, según el artículo 82.1 de la Ley 4/2021?",
+    ops: ["Veinte días hábiles", "Veintidós días hábiles", "Veinticinco días hábiles", "Treinta días naturales"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 82.1 de la Ley 4/2021 establece que el personal funcionario tendrá derecho a disfrutar durante cada año natural de unas vacaciones retribuidas de 22 días hábiles, o de los días que correspondan si el tiempo de servicio durante el año fue menor. A estos efectos, no se consideran días hábiles los sábados."
+  },
+  {
+    p: "¿Cuántos días de vacaciones anuales corresponden al personal funcionario que ha completado treinta años de servicio, según el artículo 82.3.d) de la Ley 4/2021?",
+    ops: ["Veinticuatro días hábiles", "Veinticinco días hábiles", "Veintiséis días hábiles", "Veintiocho días hábiles"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 82.3 de la Ley 4/2021 establece una escala de incremento de vacaciones por antigüedad: 23 días a partir de 15 años, 24 días a partir de 20 años, 25 días a partir de 25 años, y 26 días a partir de 30 años de servicio. Estos días adicionales se disfrutan desde el día siguiente al cumplimiento de los correspondientes años de servicio."
+  },
+  {
+    p: "¿Cuál es el plazo máximo para disfrutar las vacaciones no iniciadas por incapacidad temporal, permiso de parto u otras situaciones similares, según el artículo 82.2 de la Ley 4/2021?",
+    ops: ["Hasta doce meses después del final del año en que se originaron", "Hasta que no hayan transcurrido más de dieciocho meses a partir del final del año en que se originó la situación", "Hasta veinticuatro meses después del final del año natural correspondiente", "No existe plazo límite, pudiendo disfrutarse en cualquier momento posterior"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 82.2 de la Ley 4/2021 establece que cuando situaciones como incapacidad temporal, permiso de parto, adopción o riesgo durante el embarazo impidan disfrutar las vacaciones dentro del año natural, este periodo se podrá disfrutar aunque haya terminado el año natural, siempre que no hayan transcurrido más de dieciocho meses a partir del final del año en que se originaron."
+  },
+  // ── RETRIBUCIONES ──
+  {
+    p: "Según el artículo 85.1 de la Ley 4/2021, ¿en qué se clasifican las retribuciones de los funcionarios de carrera?",
+    ops: ["En fijas y variables", "En básicas y complementarias", "En ordinarias y extraordinarias", "En dinerarias y en especie"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 85.1 de la Ley 4/2021 establece que las retribuciones que pueden percibir los funcionarios de carrera se clasifican en básicas y complementarias. Además, percibirán las pagas extraordinarias en los términos del art. 88, y no podrán ser retribuidos por conceptos distintos a los establecidos en la ley."
+  },
+  {
+    p: "¿Qué conceptos integran exclusivamente las retribuciones básicas, según el artículo 86.1 de la Ley 4/2021?",
+    ops: ["El sueldo y el complemento de destino", "El sueldo y los trienios", "El sueldo, los trienios y el complemento específico", "El sueldo, los trienios y las pagas extraordinarias completas"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 86.1 de la Ley 4/2021 establece que las retribuciones básicas estarán integradas exclusivamente por: a) el sueldo, para cada grupo o subgrupo de clasificación y para la agrupación profesional funcionarial; b) los trienios, que retribuyen la antigüedad, consistentes en una cantidad igual por cada tres años de servicio para cada grupo o subgrupo."
+  },
+  {
+    p: "¿En cuántos componentes se desglosa el complemento del puesto de trabajo, según el artículo 87.2.b) de la Ley 4/2021?",
+    ops: ["Un único componente, denominado complemento de destino", "Dos componentes: competencial y de desempeño", "Tres componentes: competencial, de desempeño y de disponibilidad", "Cuatro componentes: competencial, de desempeño, de responsabilidad y de dedicación"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 87.2.b) de la Ley 4/2021 establece que el complemento del puesto de trabajo se desglosa en dos componentes: 1.º competencial, que retribuye la dificultad técnica y la responsabilidad del puesto; 2.º de desempeño, que retribuye las condiciones particulares del puesto, la dedicación, disponibilidad e incompatibilidad exigible."
+  },
+  {
+    p: "Según el artículo 87.2.c) de la Ley 4/2021, ¿qué retribuye el complemento de actividad profesional?",
+    ops: ["La antigüedad acumulada en el desempeño de un mismo puesto de trabajo", "El grado de interés, iniciativa o esfuerzo con que el personal funcionario desempeña su trabajo y el rendimiento o resultados obtenidos", "Los servicios extraordinarios prestados fuera de la jornada normal de trabajo", "La responsabilidad y dificultad técnica inherente al puesto de trabajo ocupado"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 87.2.c) de la Ley 4/2021 establece que el complemento de actividad profesional retribuye el grado de interés, iniciativa o esfuerzo con que el personal funcionario desempeña su trabajo y el rendimiento o resultados obtenidos. Su percepción no es fija ni periódica, y exige planificación previa de objetivos y posterior evaluación de resultados."
+  },
+  {
+    p: "¿Cuántas pagas extraordinarias percibe al año el personal funcionario, según el artículo 88 de la Ley 4/2021?",
+    ops: ["Una paga extraordinaria anual, por el importe de dos mensualidades", "Dos pagas extraordinarias al año, cada una por el importe de una mensualidad de las retribuciones básicas y de las complementarias vinculadas a la carrera y al puesto de trabajo", "Tres pagas extraordinarias, coincidiendo con los tres periodos vacacionales del año", "Cuatro pagas extraordinarias, una por trimestre natural"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 88 de la Ley 4/2021 establece que las pagas extraordinarias serán dos al año, cada una por el importe de una mensualidad de las retribuciones básicas y de las complementarias vinculadas a la carrera administrativa y al puesto de trabajo. Se devengan el día uno de los meses de junio y diciembre."
+  },
+  {
+    p: "Según el artículo 94.3 de la Ley 4/2021, ¿tiene carácter sancionador la deducción de haberes por el ejercicio del derecho de huelga?",
+    ops: ["Sí, se considera una sanción disciplinaria adicional a las previstas en el Título X", "No, la deducción de haberes por huelga no tiene carácter sancionador ni afecta al régimen de prestación social correspondiente", "Sí, pero solo si la huelga ha sido declarada ilegal por resolución judicial firme", "No tiene consecuencias retributivas, dado que el derecho de huelga es irrenunciable"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 94.3 de la Ley 4/2021 establece que quienes ejerciten el derecho de huelga no devengarán ni percibirán las retribuciones correspondientes al tiempo de huelga, sin que la deducción de haberes tenga carácter sancionador ni afecte al régimen de prestación social. Se trata de una consecuencia lógica de la ausencia de prestación de servicios, no de una sanción."
+  },
+  // ── CÓDIGO DE CONDUCTA E INCOMPATIBILIDADES ──
+  {
+    p: "Según el artículo 97.2 de la Ley 4/2021, ¿de qué elementos está integrado el código de conducta del personal empleado público?",
+    ops: ["Únicamente de las obligaciones recogidas en el artículo 99", "De los principios de actuación y las obligaciones regulados en los artículos siguientes, que informan la interpretación del régimen disciplinario y pueden tenerse en cuenta en la evaluación del desempeño", "De un catálogo específico aprobado anualmente por el Consell mediante Decreto", "Exclusivamente de los deberes derivados del régimen de incompatibilidades"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 97.2 de la Ley 4/2021 establece que el código de conducta está integrado por los principios de actuación (art. 98) y las obligaciones (art. 99). Estos principios y obligaciones informan la interpretación y aplicación del régimen disciplinario y podrán ser tenidos en cuenta en la evaluación del desempeño."
+  },
+  {
+    p: "¿Qué establece el artículo 98.3 de la Ley 4/2021 respecto de los regalos o favores que el personal empleado público puede recibir?",
+    ops: ["Puede aceptar cualquier regalo siempre que no supere un valor de 300 euros anuales", "No aceptará ningún trato de favor o situación que implique privilegio o ventaja injustificada, rechazando cualquier regalo, favor o servicio en condiciones ventajosas que vaya más allá de los usos habituales, sociales y de cortesía", "Puede aceptar regalos institucionales de otras Administraciones sin límite de valor económico", "Debe comunicar a su superior jerárquico cualquier regalo recibido en el ejercicio de sus funciones, sin prohibición expresa de aceptarlo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 98.3 de la Ley 4/2021 establece que el personal empleado público no aceptará ningún trato de favor o situación que implique privilegio o ventaja injustificada, rechazando cualquier regalo, favor o servicio en condiciones ventajosas que vaya más allá de los usos habituales, sociales y de cortesía, sin perjuicio de lo establecido en el Código Penal."
+  },
+  {
+    p: "Según el artículo 99.3 de la Ley 4/2021, ¿qué debe hacer el personal empleado público ante una instrucción de un superior que constituya una infracción manifiesta del ordenamiento jurídico?",
+    ops: ["Cumplirla igualmente, dejando constancia escrita de su desacuerdo ante el propio superior", "Obedecerla salvo que constituya una infracción manifiesta del ordenamiento jurídico, en cuyo caso debe ponerla inmediatamente en conocimiento de los órganos de inspección correspondientes", "Consultar previamente con el sindicato al que esté afiliado antes de decidir si la cumple o no", "Negarse a cumplirla y comunicarlo directamente al Ministerio Fiscal sin trámite intermedio"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 99.3 de la Ley 4/2021 establece el deber de obedecer las instrucciones profesionales de los superiores, salvo que constituyan una infracción manifiesta del ordenamiento jurídico, en cuyo caso deben ponerse inmediatamente en conocimiento de los órganos de inspección correspondientes. Es la llamada 'obediencia debida' con la excepción de ilegalidad manifiesta."
+  },
+  {
+    p: "¿Qué obligación en materia lingüística tiene el personal empleado público de la Administración autonómica, según el artículo 99.5 de la Ley 4/2021?",
+    ops: ["Utilizar exclusivamente el castellano en todas sus comunicaciones oficiales, con independencia de la lengua del ciudadano", "Conocer las lenguas oficiales de la Comunitat Valenciana en los términos reglamentarios y garantizar a la ciudadanía el ejercicio del derecho a utilizarlas en sus relaciones con la administración autonómica", "Acreditar un nivel C1 de valenciano con independencia del puesto de trabajo desempeñado", "Realizar cursos obligatorios de valenciano cada dos años, con independencia de su nivel acreditado"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 99.5 de la Ley 4/2021 establece como obligación del personal empleado público conocer las lenguas oficiales de la Comunitat Valenciana en los términos que se determinen reglamentariamente, y garantizar a la ciudadanía el ejercicio del derecho a utilizarlas en las relaciones con la administración autonómica."
+  },
+  {
+    p: "Según el artículo 103.1 de la Ley 4/2021, ¿cuándo no puede compatibilizarse una actividad con el desempeño del puesto público?",
+    ops: ["Solo cuando la actividad adicional genere ingresos superiores al 50% del sueldo base", "Cuando la actividad impida o menoscabe el exacto cumplimiento de sus deberes, comprometa su imparcialidad o independencia, o perjudique los intereses generales", "Únicamente cuando la actividad adicional sea de carácter mercantil o empresarial", "Cuando la actividad se desarrolle fuera del territorio de la Comunitat Valenciana"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 103.1 de la Ley 4/2021 establece que el personal no podrá compatibilizar sus actividades con el desempeño de cualquier cargo, profesión o actividad, públicos o privados, retribuidos o meramente honoríficos, si impide o menoscaba el exacto cumplimiento de sus deberes, compromete su imparcialidad o independencia, o perjudica los intereses generales."
+  },
+  {
+    p: "¿A qué órgano corresponde autorizar la compatibilidad de actividades públicas cuando se superen los límites de remuneración del artículo 7.1 de la Ley 53/1984, según el artículo 103.3.g) de la Ley 4/2021?",
+    ops: ["Al conseller o consellera competente en materia de función pública, en todo caso", "Al Consell, mediante acuerdo expreso adoptado en cada caso, atendiendo a razones de especial interés para el servicio", "Al Pleno de Les Corts Valencianes, mediante votación por mayoría absoluta", "Al Consell Jurídic Consultiu, mediante dictamen preceptivo y vinculante"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 103.3.g) de la Ley 4/2021 establece que corresponde al Consell la adopción del acuerdo expreso en cada caso para autorizar la compatibilidad de actividades públicas cuando se superen los límites de remuneración del art. 7.1 de la Ley 53/1984, en atención a razones de especial interés para el servicio. El Consell también puede autorizar excepcionalmente la pertenencia a más de dos consejos de administración."
+  },
+  // ── TÍTULO X — RÉGIMEN DISCIPLINARIO ──
+  {
+    p: "Según el artículo 167.1 de la Ley 4/2021, ¿incurre en responsabilidad disciplinaria quien encubre faltas consumadas?",
+    ops: ["No, el encubrimiento no genera responsabilidad disciplinaria en ningún caso, solo responsabilidad penal", "Sí, quien encubra las faltas consumadas muy graves o graves cuando se derive daño grave para la administración o la ciudadanía incurre en la misma responsabilidad que quien las realiza", "Solo si el encubrimiento se produce respecto de faltas leves y de forma reiterada", "Sí, pero solo si el encubridor tiene una relación de superioridad jerárquica con el autor de la falta"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 167.1 de la Ley 4/2021 establece que incurre en responsabilidad disciplinaria quien realice, induzca directamente, o encubra las faltas consumadas muy graves o graves cuando se derive daño grave para la administración o la ciudadanía. Quien induzca o encubra en estas condiciones incurre en la misma responsabilidad que quien comete la falta."
+  },
+  {
+    p: "¿Puede exigirse responsabilidad disciplinaria por actos posteriores a la pérdida de la condición de funcionario o extinción de la relación laboral, según el artículo 167.4 de la Ley 4/2021?",
+    ops: ["Sí, siempre que los hechos guarden relación con el ejercicio anterior de la función pública", "No; sin embargo, la pérdida de la condición no libera de la responsabilidad patrimonial o penal contraída por faltas cometidas mientras se ostentó dicha condición", "Sí, durante un plazo de dos años posteriores a la pérdida de la condición de empleado público", "No en ningún caso, ni siquiera de responsabilidad patrimonial o penal por hechos anteriores"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 167.4 de la Ley 4/2021 establece que no puede exigirse responsabilidad disciplinaria por actos o conductas posteriores a la pérdida de la condición de funcionario o extinción de la relación laboral. Sin embargo, esa pérdida no libera de la responsabilidad patrimonial o penal contraída por faltas cometidas durante el tiempo en que se ostentó la condición de empleado público."
+  },
+  {
+    p: "¿Cuántos principios rigen el ejercicio de la potestad disciplinaria, según el artículo 168.1 de la Ley 4/2021?",
+    ops: ["Cuatro principios", "Seis principios", "Ocho principios", "Diez principios"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 168.1 de la Ley 4/2021 enumera seis principios rectores de la potestad disciplinaria: a) legalidad y tipicidad; b) irretroactividad de disposiciones desfavorables y retroactividad de las favorables; c) proporcionalidad; d) culpabilidad; e) presunción de inocencia; f) contradicción y audiencia."
+  },
+  {
+    p: "¿Qué debe hacerse cuando de la instrucción de un procedimiento disciplinario resulten indicios fundados de criminalidad, según el artículo 168.2 de la Ley 4/2021?",
+    ops: ["Continuar la tramitación disciplinaria hasta su resolución, sin ninguna comunicación adicional", "Suspender la tramitación del procedimiento disciplinario, poniéndolo en conocimiento del Ministerio Fiscal", "Archivar definitivamente el expediente disciplinario y remitir todo lo actuado directamente al Juzgado competente", "Duplicar el expediente, tramitando simultáneamente la vía disciplinaria y la penal sin suspensión de ninguna de ellas"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 168.2 de la Ley 4/2021 establece que cuando de la instrucción de un procedimiento disciplinario resulte la existencia de indicios fundados de criminalidad, se suspenderá su tramitación poniéndolo en conocimiento del Ministerio Fiscal. Esta suspensión evita el riesgo de resoluciones contradictorias entre la vía disciplinaria y la penal."
+  },
+  {
+    p: "Según el artículo 168.3 de la Ley 4/2021, ¿vinculan a la Administración los hechos declarados probados en una resolución judicial firme?",
+    ops: ["No, la Administración puede apreciar los hechos de forma autónoma en el expediente disciplinario", "Sí, los hechos declarados probados por resoluciones judiciales firmes vinculan a la administración pública", "Solo vinculan si la resolución judicial es de la jurisdicción penal, no de otros órdenes jurisdiccionales", "Solo vinculan cuando la sentencia sea absolutoria para el empleado público expedientado"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 168.3 de la Ley 4/2021 establece que los hechos declarados probados por resoluciones judiciales firmes vinculan a la administración pública, organismos públicos, consorcios y universidades públicas. Esta vinculación evita que la Administración pueda contradecir en vía disciplinaria hechos ya fijados judicialmente con carácter firme."
+  },
+  {
+    p: "¿En cuántas categorías se clasifican las faltas disciplinarias, según el artículo 169 de la Ley 4/2021?",
+    ops: ["Dos categorías: graves y leves", "Tres categorías: muy graves, graves y leves", "Cuatro categorías: muy graves, graves, leves y levísimas", "Cinco categorías, en función del grupo de clasificación profesional del infractor"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 169 de la Ley 4/2021 clasifica las faltas disciplinarias en tres categorías: a) muy graves; b) graves; c) leves. Esta clasificación tripartita es la habitual en el régimen disciplinario de los empleados públicos y determina tanto el procedimiento aplicable como las sanciones correspondientes."
+  },
+  {
+    p: "¿Cuál de las siguientes conductas constituye falta MUY GRAVE del personal funcionario, según el artículo 170.2 de la Ley 4/2021?",
+    ops: ["La falta de obediencia debida a un superior jerárquico", "El uso excesivo o arbitrario de la autoridad que cause perjuicio grave al servicio o al personal a su cargo", "La incorrección con el personal empleado público en el ejercicio de sus funciones", "El incumplimiento injustificado de la jornada de trabajo por un mínimo de diez horas al mes"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 170.2.a) de la Ley 4/2021 tipifica como falta muy grave el uso excesivo o arbitrario de la autoridad que cause perjuicio grave al servicio o al personal a su cargo. La falta de obediencia debida (opción A) es falta grave (art. 171.1.a), la incorrección es falta leve (art. 172.1.c), y el incumplimiento de 10h/mes es falta grave (art. 171.1.k)."
+  },
+  {
+    p: "¿Cuál de las siguientes conductas constituye falta GRAVE del personal funcionario, según el artículo 171.1 de la Ley 4/2021?",
+    ops: ["El uso excesivo o arbitrario de la autoridad que cause perjuicio grave al servicio", "La falta de obediencia debida a las personas que sean sus superiores jerárquicos y a las que sean autoridades", "El descuido o negligencia en el ejercicio de sus funciones, con carácter general", "La falta injustificada de asistencia de un solo día"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 171.1.a) de la Ley 4/2021 tipifica como falta grave la falta de obediencia debida a las personas que sean sus superiores jerárquicos y a las que sean autoridades. El uso arbitrario de autoridad (opción A) es falta muy grave, mientras que el descuido general (opción C) y la falta injustificada de un solo día (opción D) son faltas leves."
+  },
+  {
+    p: "¿Cuántas horas mensuales acumuladas de incumplimiento injustificado de la jornada se exigen para calificar la conducta como falta GRAVE, según el artículo 171.1.k) de la Ley 4/2021?",
+    ops: ["Un mínimo de cinco horas al mes", "Un mínimo de diez horas al mes, o porcentaje equivalente si el cómputo no es mensual", "Un mínimo de quince horas al mes, sin excepciones", "Un mínimo de veinte horas al mes, con independencia del periodo de cómputo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 171.1.k) de la Ley 4/2021 tipifica como falta grave el incumplimiento injustificado de la jornada de trabajo que, acumulado, suponga un mínimo de diez horas al mes, o porcentaje equivalente en el caso de que su cómputo no sea mensual. Por debajo de ese umbral el incumplimiento podría calificarse como falta leve."
+  },
+  {
+    p: "¿Cuál de las siguientes conductas se considera falta LEVE del personal funcionario, según el artículo 172.1 de la Ley 4/2021?",
+    ops: ["La falta injustificada de asistencia de un día", "El abuso de autoridad en el ejercicio del cargo", "El incumplimiento de las normas en materia de incompatibilidades cuando no suponga mantenimiento de una situación de incompatibilidad", "Causar daños graves e intencionados al patrimonio de la Administración"],
+    c: 0,
+    exp: "<strong>Respuesta correcta: A.</strong> El art. 172.1.b) de la Ley 4/2021 tipifica como falta leve la falta injustificada de asistencia de un día. El abuso de autoridad (opción B) y el incumplimiento de incompatibilidades sin mantenimiento de la situación (opción C) son faltas graves (art. 171.1.b y j), mientras que causar daños graves intencionados es falta muy grave (art. 170.2.d)."
+  },
+  {
+    p: "¿Cuál es la duración máxima de la sanción de suspensión firme de funciones, según el artículo 173.1.c) de la Ley 4/2021?",
+    ops: ["Tres años como máximo", "Cuatro años como máximo", "Seis años como máximo", "Diez años como máximo"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 173.1.c) de la Ley 4/2021 establece que la suspensión firme de funciones, o de empleo y sueldo en el caso del personal laboral, tendrá una duración máxima de seis años. Esta sanción es distinta de la separación del servicio, que supone la extinción de la relación de servicio, no su mera suspensión temporal."
+  },
+  {
+    p: "¿Qué consecuencia adicional tiene la separación del servicio del personal funcionario interino, según el artículo 173.1.a) de la Ley 4/2021?",
+    ops: ["Ninguna consecuencia adicional más allá de la pérdida del nombramiento actual", "La exclusión de la bolsa de trabajo temporal de la que fue nombrado, o de otras bolsas que respondan a funciones similares en la misma administración, con imposibilidad de volver a formar parte de ellas", "La inhabilitación para trabajar en cualquier Administración Pública española durante un plazo de diez años", "La obligación de devolver las retribuciones percibidas durante los últimos doce meses de servicio"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 173.1.a) de la Ley 4/2021 establece que la separación del servicio del personal funcionario de carrera o la revocación del nombramiento del interino supondrá también la exclusión de la bolsa de trabajo temporal de la que fue nombrado, o de otras bolsas de empleo temporal en la misma administración con funciones similares, y la imposibilidad de volver a formar parte de las mismas."
+  },
+  {
+    p: "Según el artículo 174.1.a).3.º de la Ley 4/2021, ¿durante cuánto tiempo se impide obtener destino en la localidad desde la que fue trasladado el personal funcionario sancionado por falta muy grave con traslado forzoso?",
+    ops: ["Entre uno y tres años, coincidiendo con la duración de la sanción", "Un periodo indefinido, hasta que el interesado lo solicite expresamente al órgano competente", "Solo durante el primer año, con posibilidad de solicitar el retorno anticipado", "Cinco años en todo caso, con independencia de la duración fijada para el traslado"],
+    c: 0,
+    exp: "<strong>Respuesta correcta: A.</strong> El art. 174.1.a).3.º de la Ley 4/2021 establece que, por falta muy grave, el traslado forzoso con cambio de localidad tendrá una duración de entre uno y tres años, y que dicho traslado impedirá obtener destino por ningún procedimiento en la localidad desde la que fueron trasladados, durante ese mismo periodo."
+  },
+  {
+    p: "¿En qué plazo prescriben las infracciones disciplinarias muy graves, según el artículo 175.1 de la Ley 4/2021?",
+    ops: ["A los dos años desde que se cometió la falta", "A los tres años desde que se cometió la falta o desde el cese de su comisión si es continuada", "A los cuatro años desde que se cometió la falta, salvo interrupción por incoación de expediente", "A los cinco años, equiparándose al plazo de prescripción penal para delitos graves"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 175.1 de la Ley 4/2021 establece que las infracciones muy graves prescriben a los 3 años, las graves a los 2 años y las leves a los 6 meses. El plazo comienza a contarse desde que la falta se hubiera cometido o desde el cese de su comisión cuando se trate de faltas continuadas."
+  },
+  {
+    p: "¿En qué plazo prescriben las sanciones impuestas por faltas graves, según el artículo 175.2 de la Ley 4/2021?",
+    ops: ["Al año desde la firmeza de la resolución sancionadora", "A los dos años desde la firmeza de la resolución sancionadora", "A los tres años desde la firmeza de la resolución sancionadora", "A los cuatro años desde que se impuso la sanción, aunque no fuera firme"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 175.2 de la Ley 4/2021 establece que las sanciones impuestas por faltas muy graves prescriben a los 3 años, las impuestas por faltas graves a los 2 años, y las impuestas por faltas leves al año. El plazo de prescripción de las sanciones comienza a contarse desde la firmeza de la resolución sancionadora (a diferencia del de las infracciones, que empieza con la comisión de la falta)."
+  },
+  {
+    p: "Según el artículo 175.4 de la Ley 4/2021, ¿pueden ser objeto de cancelación las sanciones de separación del servicio y despido disciplinario?",
+    ops: ["Sí, transcurrido el plazo de prescripción de tres años como cualquier otra sanción por falta muy grave", "No, las sanciones de separación del servicio y despido disciplinario (letras a y b del art. 173.1) no podrán ser objeto de cancelación", "Sí, pero solo tras un plazo especial de cinco años, superior al de las demás sanciones", "Solo pueden cancelarse mediante indulto expreso concedido por el Consell"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 175.4 de la Ley 4/2021 establece expresamente que no podrán ser objeto de cancelación las sanciones previstas en las letras a) y b) del apartado 1 del art. 173, es decir, la separación del servicio/revocación de nombramiento y el despido disciplinario. Estas dos sanciones, al suponer la extinción definitiva de la relación de servicio, quedan excluidas del régimen general de cancelación."
+  },
+  {
+    p: "¿Cuáles son las causas de extinción de la responsabilidad disciplinaria, según el artículo 176 de la Ley 4/2021?",
+    ops: ["Cumplimiento de la sanción, jubilación del funcionario y indulto", "Cumplimiento de la sanción, fallecimiento y prescripción de la falta o de la sanción", "Cumplimiento de la sanción, cambio de puesto de trabajo y transcurso de un año sin reincidencia", "Fallecimiento, jubilación forzosa y cambio de Administración de destino"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 176 de la Ley 4/2021 enumera tres causas de extinción de la responsabilidad disciplinaria: a) cumplimiento de la sanción; b) fallecimiento; c) prescripción de la falta o de la sanción. Estas causas son taxativas y agotan las formas legales de extinción de dicha responsabilidad."
+  }
+];
+
+// ── ALEATORIZACIÓN ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepararPreguntas() {
+  const mezcladas = shuffle(BANCO);
+  return mezcladas.map(q => {
+    const textoCorrecta = q.ops[q.c];
+    const opsNuevas = shuffle(q.ops);
+    const nuevoC = opsNuevas.indexOf(textoCorrecta);
+    return { p: q.p, ops: opsNuevas, c: nuevoC, exp: q.exp };
+  });
+}
+
+let preguntas = [];
+let respondidas = 0, correctas = 0, incorrectas = 0;
+
+function actualizarBarra() {
+  const pct = preguntas.length ? (respondidas / preguntas.length) * 100 : 0;
+  document.getElementById('barraFill').style.width = pct + '%';
+  document.getElementById('barraNum').textContent = respondidas + ' / ' + preguntas.length;
+  document.getElementById('scoreOk').textContent = '✓ ' + correctas;
+  document.getElementById('scoreKo').textContent = '✗ ' + incorrectas;
+}
+
+function responder(qi, oi) {
+  const q = preguntas[qi];
+  const btns = document.querySelectorAll('[data-qi="' + qi + '"]');
+  btns.forEach(b => b.disabled = true);
+  btns.forEach((b, j) => {
+    if (j === q.c) b.classList.add('correcta');
+    else if (j === oi && oi !== q.c) b.classList.add('incorrecta');
+  });
+  document.getElementById('exp-' + qi).classList.add('visible');
+  respondidas++;
+  if (oi === q.c) correctas++; else incorrectas++;
+  actualizarBarra();
+  if (respondidas === preguntas.length) setTimeout(mostrarResultado, 700);
+}
+
+function mostrarResultado() {
+  const pct = Math.round((correctas / preguntas.length) * 100);
+  document.getElementById('resPunt').innerHTML = correctas + ' <span>/ ' + preguntas.length + '</span>';
+  document.getElementById('resCorr').textContent = correctas;
+  document.getElementById('resIncorr').textContent = incorrectas;
+  document.getElementById('resPct').textContent = pct + '%';
+
+  let txt, col, bg;
+  if (pct >= 90)      { txt = '🏆 Sobresaliente'; col = '#166534'; bg = '#f0fdf4'; }
+  else if (pct >= 75) { txt = '✅ Notable';        col = '#1e3a5f'; bg = '#eff6ff'; }
+  else if (pct >= 60) { txt = '📘 Aprobado';       col = '#92400e'; bg = '#fffbeb'; }
+  else                { txt = '❌ Insuficiente — ¡Sigue practicando!'; col = '#991b1b'; bg = '#fef2f2'; }
+
+  document.getElementById('resCalif').innerHTML =
+    '<span class="calif-badge" style="background:' + bg + ';color:' + col + '">' + txt + '</span>';
+
+  const el = document.getElementById('resultado');
+  el.classList.add('visible');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function render() {
+  respondidas = 0; correctas = 0; incorrectas = 0;
+  preguntas = prepararPreguntas();
+  actualizarBarra();
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const letras = ['A','B','C','D'];
+
+  preguntas.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const opsHTML = q.ops.map((op, j) =>
+      `<button class="opcion" data-qi="${i}" onclick="responder(${i},${j})">
+        <span class="letra">${letras[j]})</span><span>${op}</span>
+      </button>`
+    ).join('');
+    card.innerHTML =
+      `<div class="card-num">Pregunta ${i + 1} de ${preguntas.length}</div>
+       <div class="card-pregunta">${q.p}</div>
+       <div class="opciones">${opsHTML}</div>
+       <div class="explicacion" id="exp-${i}">${q.exp}</div>`;
+    main.appendChild(card);
+  });
+
+  const sep = document.createElement('div');
+  sep.className = 'divider';
+  sep.textContent = 'Fin del test';
+  main.appendChild(sep);
+
+  const res = document.createElement('div');
+  res.className = 'resultado';
+  res.id = 'resultado';
+  res.innerHTML =
+    `<div class="resultado-eyebrow">Resultado final</div>
+     <h2>Test completado</h2>
+     <div class="resultado-nota" id="resPunt">0 <span>/ 50</span></div>
+     <div id="resCalif"></div>
+     <div class="stats">
+       <div class="stat"><div class="stat-num" id="resCorr" style="color:#166534">0</div><div class="stat-lab">Correctas</div></div>
+       <div class="stat"><div class="stat-num" id="resIncorr" style="color:#991b1b">0</div><div class="stat-lab">Incorrectas</div></div>
+       <div class="stat"><div class="stat-num" id="resPct">0%</div><div class="stat-lab">% aciertos</div></div>
+     </div>
+     <p class="resultado-hint">Desplázate hacia arriba para revisar las explicaciones de cada pregunta.</p>
+     <button class="btn btn-naranja" onclick="render(); window.scrollTo({top:0,behavior:'smooth'})">↺ Repetir con nuevo orden</button>`;
+  main.appendChild(res);
+}
+
+render();
+</script>
+</body>
+</html>
